@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin - nongporjai</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Itim&family=Kanit:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --primary: #ff9ebb;
+      --soft-pink: #ffeaf1;
+      --soft-yellow: #fff8d6;
+      --card-bg: #ffffff;
+      --border: #f9c7d8;
+      --text: #58464c;
+      --text-muted: #88747b;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Itim', 'Kanit', sans-serif;
+    }
+
+    body {
+      background: linear-gradient(160deg, #ffeef4 0%, #fff9df 55%, #ffe8f0 100%);
+      color: var(--text);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 500px;
+      background: var(--card-bg);
+      border: 2px solid var(--border);
+      border-radius: 28px;
+      padding: 26px;
+      box-shadow: 0 10px 30px rgba(247, 166, 194, 0.2);
+    }
+
+    .header-title {
+      text-align: center;
+      color: #d95b84;
+      font-size: 21px;
+      font-weight: 600;
+      margin-bottom: 20px;
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    label {
+      display: block;
+      font-size: 14px;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .input-pill {
+      width: 100%;
+      border: 1.5px solid var(--border);
+      border-radius: 18px;
+      padding: 10px 16px;
+      font-size: 14px;
+      outline: none;
+      background: #fffdf9;
+      color: var(--text);
+    }
+
+    .input-pill:focus, textarea.input-pill:focus {
+      border-color: var(--primary);
+      background: #fff;
+    }
+
+    textarea.input-pill {
+      min-height: 90px;
+      border-radius: 16px;
+      resize: vertical;
+    }
+
+    .file-select-box {
+      display: block;
+      border: 1.5px dashed var(--primary);
+      border-radius: 14px;
+      padding: 10px;
+      text-align: center;
+      background: linear-gradient(135deg, #fff5f8, #fffbe3);
+      margin-top: 6px;
+      font-size: 13px;
+      cursor: pointer;
+      color: #58464c;
+    }
+
+    .file-select-box input {
+      display: none;
+    }
+
+    .preview-box {
+      width: 100%;
+      max-height: 140px;
+      border-radius: 14px;
+      overflow: hidden;
+      margin-top: 8px;
+      display: none;
+      border: 1px solid var(--border);
+      background: #fff9fb;
+    }
+
+    .preview-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .preview-avatar {
+      width: 75px;
+      height: 75px;
+      border-radius: 50%;
+      margin: 8px auto 0 auto;
+    }
+
+    .hl-box {
+      border: 1.5px solid var(--border);
+      border-radius: 18px;
+      padding: 12px;
+      margin-bottom: 12px;
+      background: #fffdf9;
+    }
+
+    .hl-thumbs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .hl-thumb-item {
+      position: relative;
+      aspect-ratio: 1;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .hl-thumb-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .del-img-btn {
+      position: absolute;
+      top: 2px;
+      right: 2px;
+      background: rgba(88, 70, 76, 0.85);
+      color: #fff;
+      border: none;
+      border-radius: 50%;
+      width: 18px;
+      height: 18px;
+      font-size: 11px;
+      cursor: pointer;
+    }
+
+    .btn-submit {
+      width: 100%;
+      background: linear-gradient(135deg, #ff9ebb 0%, #ffe699 100%);
+      color: #573d46;
+      border: 1px solid #f4b8cc;
+      border-radius: 22px;
+      padding: 12px;
+      font-size: 15px;
+      font-weight: 500;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(247, 166, 194, 0.28);
+      margin-top: 10px;
+    }
+
+    .btn-logout {
+      background: #fff4f8;
+      color: #6b545c;
+      box-shadow: none;
+      margin-top: 8px;
+    }
+
+    .badge-status {
+      text-align: center;
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 12px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Login -->
+  <div class="container" id="loginCard">
+    <div class="header-title">Admin Login - nongporjai</div>
+
+    <div class="form-group">
+      <label>Email</label>
+      <input type="email" id="adminEmail" class="input-pill" placeholder="evzsxx@gmail.com">
+    </div>
+
+    <div class="form-group">
+      <label>Password</label>
+      <input type="password" id="adminPassword" class="input-pill" placeholder="253425">
+    </div>
+
+    <button type="button" class="btn-submit" onclick="login()">เข้าสู่ระบบ</button>
+  </div>
+
+  <!-- Dashboard -->
+  <div class="container" id="dashboardCard" style="display: none;">
+    <div class="header-title">จัดการหน้าเว็บ nongporjai</div>
+
+    <div class="form-group">
+      <label>แบนเนอร์ (GIF / รูปภาพ)</label>
+      <input type="text" id="bannerUrl" class="input-pill" value="https://files.catbox.moe/33txte.gif" oninput="updatePreview('banner', this.value)">
+      <label class="file-select-box">
+        เลือกไฟล์รูป/GIF จากเครื่อง
+        <input type="file" id="bannerFileInput" accept="image/*" onchange="handleFileSelect(event, 'banner')">
+      </label>
+      <div class="preview-box" id="bannerPreviewBox"><img id="bannerPreviewImg" alt=""></div>
+    </div>
+
+    <div class="form-group">
+      <label>โปรไฟล์ (รูปภาพ / GIF)</label>
+      <input type="text" id="profileUrl" class="input-pill" value="https://files.catbox.moe/xd20d9.jpeg" oninput="updatePreview('profile', this.value)">
+      <label class="file-select-box">
+        เลือกรูปโปรไฟล์จากเครื่อง
+        <input type="file" id="profileFileInput" accept="image/*" onchange="handleFileSelect(event, 'profile')">
+      </label>
+      <div class="preview-box preview-avatar" id="profilePreviewBox"><img id="profilePreviewImg" alt=""></div>
+    </div>
+
+    <div class="form-group">
+      <label>ชื่อร้าน</label>
+      <input type="text" id="shopName" class="input-pill" value="nongporjai  ♡">
+    </div>
+
+    <div class="form-group">
+      <label>ไบโอ</label>
+      <textarea id="bioText" class="input-pill">♡ﾟ สอบถามเพิ่มเติมได้นะคะ
+ร้านพอจัย รับแลกเงิน กดไนโตรdiscord
+และอีกมากมาย ♫ྀི༷</textarea>
+    </div>
+
+    <div class="form-group">
+      <label>หัวข้อไฮไลท์</label>
+      <input type="text" id="highlightTitle" class="input-pill" value="review nongporjai">
+    </div>
+
+    <div class="form-group">
+      <label>รูปในไฮไลท์ (เพิ่มรูปได้ไม่ติดขัด)</label>
+      <div id="highlightsEditor"></div>
+    </div>
+
+    <div class="form-group">
+      <label>หัวข้อคอนแทค</label>
+      <input type="text" id="contactTitle" class="input-pill" value="contact nongporjai ♡">
+    </div>
+
+    <div class="form-group">
+      <label>ชื่อกล่อง 1 และลิงก์</label>
+      <input type="text" id="lineOaTitle" class="input-pill" value="line oa ♡" style="margin-bottom:6px;">
+      <input type="text" id="lineOaUrl" class="input-pill" value="https://lin.ee/qGps3Je">
+    </div>
+
+    <div class="form-group">
+      <label>ชื่อกล่อง 2 และลิงก์</label>
+      <input type="text" id="linePersonalTitle" class="input-pill" value="line" style="margin-bottom:6px;">
+      <input type="text" id="linePersonalUrl" class="input-pill" value="https://line.me/ti/p/Zcy7g0Qfx1">
+    </div>
+
+    <div class="form-group">
+      <label>ข้อความหน้า Details</label>
+      <textarea id="detailsText" class="input-pill">welcome to nongporjai naka ♡
+สามารถเลือกดู สอบถาม สินค้าร้านเค้าก่อนได้ค้าบ
+รับแลกเงิน กดไนโตร discord หรืออื่นๆ สอบถามได้เลยค่ะ</textarea>
+    </div>
+
+    <div class="form-group">
+      <label>ลิงก์เพลง (.mp3)</label>
+      <input type="text" id="musicUrl" class="input-pill" value="https://file.garden/asG8Gt-rqWIpi3II/%EA%92%B0%E0%B9%80%E0%B8%99%E0%B8%B7%E0%B9%89%E0%B8%AD%E0%B9%80%E0%B8%9E%E0%B8%A5%E0%B8%87%E0%B9%80%E0%B8%92%E0%B8%A7%E0%B8%B8%E0%B8%A5%E0%B8%AB%E0%B8%A2%E0%B8%94%E0%B8%A5%E0%B8%87%E0%B8%99%E0%B9%89%E0%B8%B3%20(adore)%20-%20YENTED%20ft.%20Minchang%2C%20gomen.%F0%96%A5%A7.mp3">
+    </div>
+
+    <button type="button" class="btn-submit" id="saveBtn" onclick="saveSettings()">บันทึกและเผยแพร่ทันที</button>
+    <button type="button" class="btn-submit btn-logout" onclick="logout()">ออกจากระบบ</button>
+    <div class="badge-status" id="statusMessage">สถานะ: พร้อมใช้งาน</div>
+  </div>
+
+  <!-- Firebase SDK -->
+  <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-firestore-compat.js"></script>
+
+  <script>
+    const firebaseConfig = {
+      apiKey: "AIzaSyCkcPDpXEX4Hopb8d7qJu1UypTKXEC0rqw",
+      authDomain: "butterbear-d2afd.firebaseapp.com",
+      projectId: "butterbear-d2afd",
+      storageBucket: "butterbear-d2afd.firebasestorage.app",
+      messagingSenderId: "721696079994",
+      appId: "1:721696079994:web:e1cf38eb821aae3561bbc3",
+      measurementId: "G-GBTV8DVBR3"
+    };
+
+    if (!firebase.apps.length) {
+      firebase.initializeApp(firebaseConfig);
+    }
+    const db = firebase.firestore();
+
+    const CONFIG_DOC = ["nongporjai_site", "config"];
+    const AUTH_EMAIL = "evzsxx@gmail.com";
+    const AUTH_PASS = "253425";
+    const DEFAULT_PROFILE = "https://files.catbox.moe/xd20d9.jpeg";
+
+    let bannerBase64 = "";
+    let profileBase64 = "";
+    let highlightsData = [
+      { label: "review 1", images: [DEFAULT_PROFILE] },
+      { label: "review 2", images: [DEFAULT_PROFILE] },
+      { label: "review 3", images: [DEFAULT_PROFILE] }
+    ];
+
+    function escapeAttr(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function login() {
+      const email = document.getElementById("adminEmail").value.trim().toLowerCase();
+      const pass = document.getElementById("adminPassword").value.trim();
+
+      if (email === AUTH_EMAIL.toLowerCase() && pass === AUTH_PASS) {
+        document.getElementById("loginCard").style.display = "none";
+        document.getElementById("dashboardCard").style.display = "block";
+        loadCurrentData();
+      } else {
+        alert("อีเมลหรือรหัสผ่านไม่ถูกต้องค่ะ");
+      }
+    }
+
+    function logout() {
+      document.getElementById("dashboardCard").style.display = "none";
+      document.getElementById("loginCard").style.display = "block";
+    }
+
+    function renderHighlightsEditor() {
+      const wrap = document.getElementById("highlightsEditor");
+      wrap.innerHTML = highlightsData.map((hl, hIdx) => {
+        const imgs = Array.isArray(hl.images) ? hl.images : [];
+        const thumbsHTML = imgs.map((src, iIdx) => `
+          <div class="hl-thumb-item">
+            <img src="${escapeAttr(src)}" alt="">
+            <button type="button" class="del-img-btn" onclick="deleteHighlightImg(${hIdx}, ${iIdx})">✕</button>
+          </div>
+        `).join("");
+
+        return `
+          <div class="hl-box">
+            <input type="text" class="input-pill" value="${escapeAttr(hl.label || '')}" placeholder="ชื่อรายการ" style="margin-bottom:6px;" oninput="highlightsData[${hIdx}].label = this.value">
+            <label class="file-select-box" style="margin-top:0;">
+              + เพิ่มรูปเข้าไฮไลท์ (${imgs.length} รูป)
+              <input type="file" accept="image/*" multiple onchange="addHighlightFiles(event, ${hIdx})">
+            </label>
+            <div class="hl-thumbs">${thumbsHTML}</div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function compressDataURL(file, maxSize, quality) {
+      return new Promise((resolve, reject) => {
+        // หากเป็นไฟล์ GIF ให้คงรูปแอนิเมชันไว้หากขนาดไม่ใหญ่เกินไป
+        if (file.type === "image/gif" && file.size < 2500000) {
+          const r = new FileReader();
+          r.onload = ev => resolve(ev.target.result);
+          r.onerror = reject;
+          r.readAsDataURL(file);
+          return;
+        }
+
+        const reader = new FileReader();
+        reader.onload = ev => {
+          const img = new Image();
+          img.onload = () => {
+            let w = img.naturalWidth || maxSize;
+            let h = img.naturalHeight || maxSize;
+            if (w > maxSize || h > maxSize) {
+              if (w >= h) {
+                h = Math.round((h * maxSize) / w);
+                w = maxSize;
+              } else {
+                w = Math.round((w * maxSize) / h);
+                h = maxSize;
+              }
+            }
+            const canvas = document.createElement("canvas");
+            canvas.width = w;
+            canvas.height = h;
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(img, 0, 0, w, h);
+            resolve(canvas.toDataURL("image/jpeg", quality));
+          };
+          img.onerror = reject;
+          img.src = ev.target.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function addHighlightFiles(event, hIdx) {
+      const files = Array.from(event.target.files || []);
+      if (!files.length) return;
+      if (!Array.isArray(highlightsData[hIdx].images)) {
+        highlightsData[hIdx].images = [];
+      }
+      for (const file of files) {
+        const compressed = await compressDataURL(file, 720, 0.75);
+        highlightsData[hIdx].images.push(compressed);
+      }
+      event.target.value = "";
+      renderHighlightsEditor();
+    }
+
+    function deleteHighlightImg(hIdx, iIdx) {
+      highlightsData[hIdx].images.splice(iIdx, 1);
+      if (highlightsData[hIdx].images.length === 0) {
+        highlightsData[hIdx].images.push(DEFAULT_PROFILE);
+      }
+      renderHighlightsEditor();
+    }
+
+    async function loadCurrentData() {
+      updatePreview("banner", document.getElementById("bannerUrl").value);
+      updatePreview("profile", document.getElementById("profileUrl").value);
+      renderHighlightsEditor();
+
+      try {
+        const doc = await db.collection(CONFIG_DOC[0]).doc(CONFIG_DOC[1]).get();
+        if (doc.exists) {
+          const data = doc.data();
+          if (data.bannerUrl) {
+            document.getElementById("bannerUrl").value = data.bannerUrl.startsWith("data:") ? "" : data.bannerUrl;
+            if (data.bannerUrl.startsWith("data:")) bannerBase64 = data.bannerUrl;
+            updatePreview("banner", data.bannerUrl);
+          }
+          if (data.profileUrl) {
+            document.getElementById("profileUrl").value = data.profileUrl.startsWith("data:") ? "" : data.profileUrl;
+            if (data.profileUrl.startsWith("data:")) profileBase64 = data.profileUrl;
+            updatePreview("profile", data.profileUrl);
+          }
+          if (data.shopName) document.getElementById("shopName").value = data.shopName;
+          if (data.bioText) document.getElementById("bioText").value = data.bioText;
+          if (data.highlightTitle) document.getElementById("highlightTitle").value = data.highlightTitle;
+          if (data.contactTitle) document.getElementById("contactTitle").value = data.contactTitle;
+          if (data.lineOaTitle) document.getElementById("lineOaTitle").value = data.lineOaTitle;
+          if (data.lineOaUrl) document.getElementById("lineOaUrl").value = data.lineOaUrl;
+          if (data.linePersonalTitle) document.getElementById("linePersonalTitle").value = data.linePersonalTitle;
+          if (data.linePersonalUrl) document.getElementById("linePersonalUrl").value = data.linePersonalUrl;
+          if (data.detailsText) document.getElementById("detailsText").value = data.detailsText;
+          if (data.musicUrl) document.getElementById("musicUrl").value = data.musicUrl;
+          if (Array.isArray(data.highlights) && data.highlights.length > 0) {
+            highlightsData = data.highlights.map(h => ({
+              label: h.label || "review",
+              images: Array.isArray(h.images) && h.images.length ? [...h.images] : [DEFAULT_PROFILE]
+            }));
+            renderHighlightsEditor();
+          }
+        }
+      } catch (err) {
+        console.error(err);
+      }
+    }
+
+    async function handleFileSelect(event, type) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const result = await compressDataURL(file, type === "banner" ? 800 : 500, 0.78);
+      if (type === "banner") {
+        bannerBase64 = result;
+        document.getElementById("bannerUrl").value = "";
+        updatePreview("banner", result);
+      } else {
+        profileBase64 = result;
+        document.getElementById("profileUrl").value = "";
+        updatePreview("profile", result);
+      }
+      event.target.value = "";
+    }
+
+    function updatePreview(type, url) {
+      if (type === "banner") {
+        const box = document.getElementById("bannerPreviewBox");
+        const img = document.getElementById("bannerPreviewImg");
+        if (url) {
+          img.src = url;
+          box.style.display = "block";
+        } else {
+          box.style.display = "none";
+        }
+      } else {
+        const box = document.getElementById("profilePreviewBox");
+        const img = document.getElementById("profilePreviewImg");
+        if (url) {
+          img.src = url;
+          box.style.display = "block";
+        } else {
+          box.style.display = "none";
+        }
+      }
+    }
+
+    async function saveSettings() {
+      const saveBtn = document.getElementById("saveBtn");
+      const status = document.getElementById("statusMessage");
+      saveBtn.disabled = true;
+      status.textContent = "กำลังบันทึกข้อมูล...";
+
+      const bannerLink = document.getElementById("bannerUrl").value.trim();
+      const profileLink = document.getElementById("profileUrl").value.trim();
+
+      const updatePayload = {
+        bannerUrl: bannerBase64 || bannerLink || "https://files.catbox.moe/33txte.gif",
+        profileUrl: profileBase64 || profileLink || DEFAULT_PROFILE,
+        shopName: document.getElementById("shopName").value.trim() || "nongporjai  ♡",
+        bioText: document.getElementById("bioText").value,
+        highlightTitle: document.getElementById("highlightTitle").value.trim() || "review nongporjai",
+        contactTitle: document.getElementById("contactTitle").value.trim() || "contact nongporjai ♡",
+        lineOaTitle: document.getElementById("lineOaTitle").value.trim() || "line oa ♡",
+        lineOaUrl: document.getElementById("lineOaUrl").value.trim() || "https://lin.ee/qGps3Je",
+        linePersonalTitle: document.getElementById("linePersonalTitle").value.trim() || "line",
+        linePersonalUrl: document.getElementById("linePersonalUrl").value.trim() || "https://line.me/ti/p/Zcy7g0Qfx1",
+        detailsText: document.getElementById("detailsText").value,
+        musicUrl: document.getElementById("musicUrl").value.trim() || "https://file.garden/asG8Gt-rqWIpi3II/%EA%92%B0%E0%B9%80%E0%B8%99%E0%B8%B7%E0%B9%89%E0%B8%AD%E0%B9%80%E0%B8%9E%E0%B8%A5%E0%B8%87%E0%B9%80%E0%B8%92%E0%B8%A7%E0%B8%B8%E0%B8%A5%E0%B8%AB%E0%B8%A2%E0%B8%94%E0%B8%A5%E0%B8%87%E0%B8%99%E0%B9%89%E0%B8%B3%20(adore)%20-%20YENTED%20ft.%20Minchang%2C%20gomen.%F0%96%A5%A7.mp3",
+        highlights: highlightsData,
+        updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+      };
+
+      try {
+        await db.collection(CONFIG_DOC[0]).doc(CONFIG_DOC[1]).set(updatePayload, { merge: true });
+        status.textContent = "บันทึกเรียบร้อยแล้ว";
+        alert("บันทึกข้อมูลสำเร็จค่ะ");
+      } catch (error) {
+        status.textContent = "บันทึกไม่สำเร็จ";
+        alert("บันทึกไม่สำเร็จ: " + error.message);
+      } finally {
+        saveBtn.disabled = false;
+      }
+    }
+  </script>
+</body>
+</html>
