@@ -517,7 +517,7 @@
   <div class="star-layer" id="starLayer"></div>
 
   <!-- เพลงพื้นหลัง -->
-  <audio id="bg-audio" loop preload="auto" src="https://file.garden/asG8Gt-rqWIpi3II/%EA%92%B0%E0%B9%80%E0%B8%99%E0%B8%B7%E0%B9%89%E0%B8%AD%E0%B9%80%E0%B8%9E%E0%B8%A5%E0%B8%87%EA%92%B1%20%E0%B8%AB%E0%B8%B4%E0%B8%99%E0%B8%AB%E0%B8%A2%E0%B8%94%E0%B8%A5%E0%B8%87%E0%B8%99%E0%B9%89%E0%B8%B3%20(adore)%20-%20YENTED%20ft.%20Minchang%2C%20gomen.%F0%96%A5%A7.mp3"></audio>
+  <audio id="bg-audio" loop preload="auto" src="https://file.garden/asG8Gt-rqWIpi3II/%EA%92%B0%E0%B9%80%E0%B8%99%E0%B8%B7%E0%B9%89%E0%B8%AD%E0%B9%80%E0%B8%9E%E0%B8%A5%E0%B8%87%E0%B9%80%E0%B8%97%E0%B8%A7%E0%B8%B8%E0%B8%A5%E0%B8%AB%E0%B8%A2%E0%B8%94%E0%B8%A5%E0%B8%87%E0%B8%99%E0%B9%89%E0%B8%B3%20(adore)%20-%20YENTED%20ft.%20Minchang%2C%20gomen.%F0%96%A5%A7.mp3"></audio>
 
   <div class="app-container">
 
@@ -745,6 +745,39 @@
 
     const audio = document.getElementById("bg-audio");
     const musicBtn = document.getElementById("musicToggleBtn");
+    let userPausedManually = false;
+    let unlockedByTouch = false;
+
+    function startAudioOnFirstTouch() {
+      if (userPausedManually || unlockedByTouch) return;
+      audio.load();
+      const playPromise = audio.play();
+      if (playPromise && typeof playPromise.then === "function") {
+        playPromise.then(() => {
+          unlockedByTouch = true;
+          musicBtn.classList.add("playing");
+          removeUnlockListeners();
+        }).catch(() => {});
+      }
+    }
+
+    function removeUnlockListeners() {
+      document.removeEventListener("pointerdown", startAudioOnFirstTouch, true);
+      document.removeEventListener("touchstart", startAudioOnFirstTouch, true);
+      document.removeEventListener("click", startAudioOnFirstTouch, true);
+      document.removeEventListener("keydown", startAudioOnFirstTouch, true);
+    }
+
+    document.addEventListener("pointerdown", startAudioOnFirstTouch, { capture: true, passive: true });
+    document.addEventListener("touchstart", startAudioOnFirstTouch, { capture: true, passive: true });
+    document.addEventListener("click", startAudioOnFirstTouch, { capture: true });
+    document.addEventListener("keydown", startAudioOnFirstTouch, { capture: true });
+
+    audio.addEventListener("canplay", () => {
+      if (unlockedByTouch && !userPausedManually && audio.paused) {
+        audio.play().then(() => musicBtn.classList.add("playing")).catch(() => {});
+      }
+    });
 
     function applyConfig(data) {
       if (!data) return;
@@ -770,6 +803,9 @@
       if (data.detailsText) document.getElementById("detailsBodyText").textContent = data.detailsText;
       if (data.musicUrl && audio.getAttribute("src") !== data.musicUrl) {
         audio.src = data.musicUrl;
+        if (unlockedByTouch && !userPausedManually) {
+          audio.play().then(() => musicBtn.classList.add("playing")).catch(() => {});
+        }
       }
       if (Array.isArray(data.highlights) && data.highlights.length > 0) {
         highlightItems = data.highlights;
@@ -785,19 +821,14 @@
       }
     });
 
-    document.addEventListener("click", function(e) {
-      if (!e.target.closest("#musicToggleBtn") && audio.paused) {
-        audio.play().then(() => {
-          musicBtn.classList.add("playing");
-        }).catch(() => {});
-      }
-    }, { once: true });
-
     function toggleMusic(e) {
       e.stopPropagation();
       if (audio.paused) {
+        userPausedManually = false;
+        unlockedByTouch = true;
         audio.play().then(() => musicBtn.classList.add("playing")).catch(() => {});
       } else {
+        userPausedManually = true;
         audio.pause();
         musicBtn.classList.remove("playing");
       }
