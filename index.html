@@ -160,7 +160,6 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* แบนเนอร์แยกบรรทัดชัดเจน */
     .banner-container {
       width: 100%;
       height: 185px;
@@ -179,7 +178,6 @@
       display: block;
     }
 
-    /* โปรไฟล์อยู่คนละบรรทัดถัดจากแบนเนอร์ */
     .profile-wrap {
       display: flex;
       flex-direction: column;
@@ -231,11 +229,11 @@
       color: #57454b;
     }
 
-    /* ไฮไลท์สัดส่วน 9:16 */
+    /* กรอบไฮไลท์วงกลมเหมือนเดิม แต่รูปด้านในสัดส่วน 9:16 */
     .story-list {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
+      display: flex;
+      gap: 14px;
+      overflow-x: auto;
       padding-bottom: 8px;
     }
 
@@ -243,29 +241,44 @@
       display: flex;
       flex-direction: column;
       align-items: center;
+      flex-shrink: 0;
       font-size: 12px;
       color: #7d6970;
       cursor: pointer;
     }
 
-    .story-frame-9-16 {
-      width: 100%;
-      aspect-ratio: 9 / 16;
-      border-radius: 16px;
+    .story-circle {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
       padding: 2.5px;
       background: linear-gradient(135deg, #ffa3c0, #fff0a8);
       overflow: hidden;
       margin-bottom: 6px;
-      box-shadow: 0 4px 12px rgba(247, 166, 194, 0.24);
+      box-shadow: 0 3px 10px rgba(247, 166, 194, 0.24);
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
 
-    .story-frame-9-16 img {
+    .story-circle-inner {
       width: 100%;
       height: 100%;
-      border-radius: 13.5px;
+      border-radius: 50%;
+      border: 2px solid #ffffff;
+      overflow: hidden;
+      background: #fffdf7;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .story-circle-inner img {
+      width: auto;
+      height: 100%;
+      aspect-ratio: 9 / 16;
       object-fit: cover;
       display: block;
-      background: #fff;
     }
 
     .card-box {
@@ -420,7 +433,7 @@
       white-space: pre-line;
     }
 
-    /* Story Modal แบบสัดส่วน 9:16 */
+    /* Story Modal รูปสัดส่วน 9:16 */
     .story-modal {
       display: none;
       position: fixed;
@@ -521,12 +534,10 @@
 
     <!-- HOME -->
     <div id="tab-home" class="tab-content active">
-      <!-- บรรทัดที่ 1: แบนเนอร์ -->
       <div class="banner-container">
         <img id="bannerImg" src="https://file.garden/asG8Gt-rqWIpi3II/8527FB70-F5C2-472D-A06D-95D49BA960E9.gif" alt="Banner" referrerpolicy="no-referrer">
       </div>
 
-      <!-- บรรทัดที่ 2: โปรไฟล์ + ชื่อร้าน -->
       <div class="profile-wrap">
         <div class="profile-avatar">
           <img id="profileImg" src="https://files.catbox.moe/xd20d9.jpeg" alt="Profile" referrerpolicy="no-referrer">
@@ -679,7 +690,11 @@
         const imgs = Array.isArray(item.images) && item.images.length ? item.images : [DEFAULT_PROFILE];
         return `
           <div class="story-item" onclick="openStory(${idx})">
-            <div class="story-frame-9-16"><img class="hl-img-item" data-src="${escapeHTML(imgs[0])}" alt=""></div>
+            <div class="story-circle">
+              <div class="story-circle-inner">
+                <img class="hl-img-item" data-src="${escapeHTML(imgs[0])}" alt="">
+              </div>
+            </div>
             <span>${escapeHTML(item.label || "review")}</span>
           </div>
         `;
