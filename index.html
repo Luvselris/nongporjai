@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title id="pageTitle">nongporjai  ♡</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Itim&family=Kanit:wght@300;400;500&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --primary-pink: #ff9ebb;
+      --soft-pink: #ffeaf1;
+      --soft-yellow: #fff8d6;
+      --card-bg: rgba(255, 253, 249, 0.94);
+      --border-pink: #f9c7d8;
+      --border-yellow: #f5e29e;
+      --text-main: #58464c;
+      --text-sub: #88747b;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Itim', 'Kanit', sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background:
+        radial-gradient(circle at 15% 15%, #ffd9e6 0%, transparent 50%),
+        radial-gradient(circle at 85% 20%, #fff4c4 0%, transparent 50%),
+        linear-gradient(160deg, #ffeef4 0%, #fff9df 55%, #ffe8f0 100%);
+      color: var(--text-main);
+      display: flex;
+      justify-content: center;
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* ลูกเล่นดาวฟุ้งๆ โทนชมพูพาสเทล + เหลืองอ่อนพาสเทล */
+    .star-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .soft-star {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(2px);
+      opacity: 0;
+      animation: starDrift linear infinite;
+    }
+
+    @keyframes starDrift {
+      0% {
+        transform: translate3d(0, 20px, 0) scale(0.8);
+        opacity: 0;
+      }
+      20% {
+        opacity: 0.85;
+      }
+      80% {
+        opacity: 0.75;
+      }
+      100% {
+        transform: translate3d(14px, -105vh, 0) scale(1.1);
+        opacity: 0;
+      }
+    }
+
+    .app-container {
+      width: 100%;
+      max-width: 420px;
+      padding: 20px 16px 40px 16px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .top-nav {
+      display: flex;
+      align-items: center;
+      background: var(--card-bg);
+      border: 1.5px solid var(--border-pink);
+      border-radius: 30px;
+      padding: 4px 6px;
+      margin-bottom: 24px;
+      position: relative;
+      box-shadow: 0 4px 15px rgba(247, 166, 194, 0.22);
+    }
+
+    .nav-tabs {
+      display: flex;
+      flex: 1;
+      justify-content: space-around;
+    }
+
+    .nav-btn {
+      background: none;
+      border: none;
+      outline: none;
+      font-size: 14px;
+      color: #96838a;
+      padding: 8px 12px;
+      border-radius: 20px;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .nav-btn.active {
+      background: linear-gradient(135deg, var(--soft-pink), var(--soft-yellow));
+      color: #d95b84;
+      font-weight: 500;
+      box-shadow: 0 2px 8px rgba(247, 166, 194, 0.28);
+    }
+
+    .music-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #fff6cf, #ffe6ef);
+      border: 1.5px solid var(--border-pink);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(247, 166, 194, 0.18);
+      transition: transform 0.2s;
+      color: #6b545c;
+      font-size: 14px;
+    }
+
+    .music-btn.playing {
+      animation: bounce 1.2s infinite;
+      border-color: var(--primary-pink);
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.1); }
+    }
+
+    .tab-content {
+      display: none;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .tab-content.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .banner-container {
+      width: 100%;
+      height: 190px;
+      border-radius: 24px;
+      overflow: hidden;
+      border: 1.5px solid var(--border-pink);
+      background: #fff;
+      box-shadow: 0 4px 14px rgba(247, 166, 194, 0.22);
+    }
+
+    .banner-container img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .profile-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-top: -45px;
+      margin-bottom: 16px;
+    }
+
+    .profile-avatar {
+      width: 95px;
+      height: 95px;
+      border-radius: 50%;
+      border: 4px solid #ffffff;
+      box-shadow: 0 0 0 2px var(--border-yellow), 0 4px 12px rgba(247, 166, 194, 0.35);
+      overflow: hidden;
+      background: #fff;
+    }
+
+    .profile-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .profile-name {
+      margin-top: 10px;
+      font-size: 19px;
+      font-weight: 500;
+      color: #4e3d43;
+    }
+
+    .dashed-box {
+      border: 1.5px dashed #f5b3c9;
+      border-radius: 20px;
+      padding: 16px;
+      text-align: center;
+      background: linear-gradient(145deg, rgba(255, 240, 246, 0.92), rgba(255, 250, 218, 0.92));
+      font-size: 14px;
+      line-height: 1.65;
+      margin-bottom: 24px;
+      color: #5f4d53;
+      white-space: pre-line;
+      box-shadow: 0 4px 12px rgba(247, 166, 194, 0.12);
+    }
+
+    .story-section-title {
+      font-size: 15px;
+      margin-bottom: 12px;
+      color: #57454b;
+    }
+
+    .story-list {
+      display: flex;
+      gap: 14px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+    }
+
+    .story-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      flex-shrink: 0;
+      font-size: 12px;
+      color: #7d6970;
+      cursor: pointer;
+    }
+
+    .story-circle {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      padding: 2px;
+      background: linear-gradient(135deg, #ffa3c0, #fff0a8);
+      overflow: hidden;
+      margin-bottom: 6px;
+      box-shadow: 0 3px 10px rgba(247, 166, 194, 0.22);
+    }
+
+    .story-circle img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      display: block;
+      border: 2px solid #ffffff;
+    }
+
+    .card-box {
+      background: var(--card-bg);
+      border: 1.5px solid var(--border-pink);
+      border-radius: 24px;
+      padding: 20px;
+      margin-bottom: 16px;
+      box-shadow: 0 4px 14px rgba(247, 166, 194, 0.16);
+    }
+
+    .card-title {
+      color: #d95b84;
+      font-size: 16px;
+      font-weight: 500;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .input-pill {
+      width: 100%;
+      border: 1.5px solid var(--border-pink);
+      border-radius: 25px;
+      padding: 10px 16px;
+      font-size: 14px;
+      outline: none;
+      background: #fff;
+      margin-bottom: 12px;
+      color: var(--text-main);
+    }
+
+    .input-pill:focus, .textarea-box:focus {
+      border-color: var(--primary-pink);
+      box-shadow: 0 0 0 3px rgba(255, 240, 178, 0.65);
+    }
+
+    .textarea-box {
+      width: 100%;
+      border: 1.5px solid var(--border-pink);
+      border-radius: 18px;
+      padding: 12px 16px;
+      font-size: 14px;
+      outline: none;
+      min-height: 85px;
+      resize: none;
+      background: #fff;
+      margin-bottom: 12px;
+      color: var(--text-main);
+    }
+
+    .rating-stars {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      font-size: 24px;
+      cursor: pointer;
+      margin-bottom: 14px;
+    }
+
+    .rating-stars span {
+      color: #ffd166;
+      transition: transform 0.15s, color 0.15s;
+    }
+
+    .btn-pink {
+      width: 100%;
+      background: linear-gradient(135deg, #ff9ebb 0%, #ffe699 100%);
+      color: #573d46;
+      border: 1px solid #f4b8cc;
+      border-radius: 25px;
+      padding: 11px;
+      font-size: 15px;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(247, 166, 194, 0.3);
+    }
+
+    .btn-pink:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 14px 16px;
+      border: 1.5px solid var(--border-pink);
+      border-radius: 20px;
+      margin-bottom: 12px;
+      background: linear-gradient(145deg, #ffffff, #fffdf2);
+      text-decoration: none;
+      color: inherit;
+      box-shadow: 0 3px 10px rgba(247, 166, 194, 0.12);
+    }
+
+    .contact-badge {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #ffe3ed, #fff4be);
+      border: 1.5px solid var(--border-pink);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      color: #c9537a;
+      flex-shrink: 0;
+    }
+
+    .contact-text strong {
+      font-size: 14.5px;
+      display: block;
+      color: #4e3d43;
+    }
+
+    .contact-text span {
+      font-size: 12px;
+      color: var(--text-sub);
+      word-break: break-all;
+    }
+
+    .details-text-box {
+      font-size: 14px;
+      line-height: 1.75;
+      color: #57454b;
+      white-space: pre-line;
+      text-align: center;
+    }
+
+    .review-item {
+      background: var(--card-bg);
+      border: 1.5px solid var(--border-pink);
+      border-radius: 18px;
+      padding: 12px 16px;
+      margin-bottom: 10px;
+    }
+
+    .review-item-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 14px;
+      font-weight: 500;
+      margin-bottom: 4px;
+    }
+
+    .review-item-comment {
+      font-size: 13px;
+      color: var(--text-sub);
+      white-space: pre-line;
+    }
+
+    /* Story Modal */
+    .story-modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(34, 22, 27, 0.9);
+      z-index: 999;
+      justify-content: center;
+      align-items: center;
+      padding: 16px;
+    }
+
+    .story-modal.active {
+      display: flex;
+    }
+
+    .story-viewer {
+      width: 100%;
+      max-width: 390px;
+      background: #1b1115;
+      border-radius: 22px;
+      overflow: hidden;
+      border: 1.5px solid var(--border-pink);
+      position: relative;
+    }
+
+    .story-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 14px;
+      color: #ffffff;
+      font-size: 14px;
+      background: rgba(0, 0, 0, 0.35);
+    }
+
+    .story-close {
+      background: none;
+      border: none;
+      color: #ffffff;
+      font-size: 18px;
+      cursor: pointer;
+      padding: 0 6px;
+    }
+
+    .story-img-wrap {
+      width: 100%;
+      max-height: 72vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+    }
+
+    .story-img-wrap img {
+      width: 100%;
+      max-height: 72vh;
+      object-fit: contain;
+      display: block;
+    }
+
+    .story-nav-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 10px 14px;
+      background: #24161b;
+    }
+
+    .story-nav-btn {
+      background: var(--soft-pink);
+      color: #58464c;
+      border: none;
+      border-radius: 14px;
+      padding: 6px 14px;
+      font-size: 13px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="star-layer" id="starLayer"></div>
+
+  <!-- เพลงพื้นหลัง -->
+  <audio id="bg-audio" loop preload="auto" src="https://file.garden/asG8Gt-rqWIpi3II/%EA%92%B0%E0%B9%80%E0%B8%99%E0%B8%B7%E0%B9%89%E0%B8%AD%E0%B9%80%E0%B8%9E%E0%B8%A5%E0%B8%87%E0%B9%80%E0%B8%92%E0%B8%A7%E0%B8%B8%E0%B8%A5%E0%B8%AB%E0%B8%A2%E0%B8%94%E0%B8%A5%E0%B8%87%E0%B8%99%E0%B9%89%E0%B8%B3%20(adore)%20-%20YENTED%20ft.%20Minchang%2C%20gomen.%F0%96%A5%A7.mp3"></audio>
+
+  <div class="app-container">
+
+    <!-- Top Navigation -->
+    <div class="top-nav">
+      <div class="nav-tabs">
+        <button type="button" class="nav-btn active" onclick="switchTab('home', this)">Home</button>
+        <button type="button" class="nav-btn" onclick="switchTab('review', this)">Review</button>
+        <button type="button" class="nav-btn" onclick="switchTab('contact', this)">Contact</button>
+        <button type="button" class="nav-btn" onclick="switchTab('details', this)">Details</button>
+      </div>
+      <button type="button" class="music-btn" id="musicToggleBtn" onclick="toggleMusic(event)">♪</button>
+    </div>
+
+    <!-- HOME -->
+    <div id="tab-home" class="tab-content active">
+      <div class="banner-container">
+        <img id="bannerImg" src="https://files.catbox.moe/33txte.gif" alt="Banner">
+      </div>
+
+      <div class="profile-wrap">
+        <div class="profile-avatar">
+          <img id="profileImg" src="https://files.catbox.moe/xd20d9.jpeg" alt="Profile">
+        </div>
+        <div class="profile-name" id="shopNameText">nongporjai  ♡</div>
+      </div>
+
+      <div class="dashed-box" id="bioText">♡ﾟ สอบถามเพิ่มเติมได้นะคะ
+ร้านพอจัย รับแลกเงิน กดไนโตรdiscord
+และอีกมากมาย ♫ྀི༷</div>
+
+      <div class="story-section-title" id="highlightTitleText">review nongporjai</div>
+      <div class="story-list" id="highlightList"></div>
+    </div>
+
+    <!-- REVIEW -->
+    <div id="tab-review" class="tab-content">
+      <div class="card-box">
+        <div style="text-align: center; color: #d95b84; margin-bottom: 12px;">review nongporjai</div>
+        <input type="text" id="reviewAuthor" class="input-pill" placeholder="your name♡">
+
+        <div class="rating-stars" id="starContainer">
+          <span onclick="setRating(1)">★</span>
+          <span onclick="setRating(2)">★</span>
+          <span onclick="setRating(3)">★</span>
+          <span onclick="setRating(4)">★</span>
+          <span onclick="setRating(5)">★</span>
+        </div>
+
+        <textarea id="reviewComment" class="textarea-box" placeholder="comment dailoey nakaa♡"></textarea>
+        <button type="button" class="btn-pink" id="sendReviewBtn" onclick="submitReview()">sent review♡</button>
+      </div>
+
+      <div style="font-size: 14px; margin-bottom: 10px; color: #5f4d53;">รีวิวทั้งหมด</div>
+      <div id="reviewList">
+        <p style="text-align: center; font-size: 13px; color: var(--text-sub);">กำลังโหลดรีวิว...</p>
+      </div>
+    </div>
+
+    <!-- CONTACT -->
+    <div id="tab-contact" class="tab-content">
+      <div class="dashed-box" id="contactHeaderText" style="margin-bottom: 16px;">contact nongporjai ♡</div>
+
+      <a id="lineOaLink" href="https://lin.ee/qGps3Je" target="_blank" rel="noopener noreferrer" class="contact-item">
+        <div class="contact-badge">OA</div>
+        <div class="contact-text">
+          <strong id="lineOaLabel">line oa ♡</strong>
+          <span id="lineOaUrlText">https://lin.ee/qGps3Je</span>
+        </div>
+      </a>
+
+      <a id="linePersonalLink" href="https://line.me/ti/p/Zcy7g0Qfx1" target="_blank" rel="noopener noreferrer" class="contact-item">
+        <div class="contact-badge">LINE</div>
+        <div class="contact-text">
+          <strong id="linePersonalLabel">line</strong>
+          <span id="linePersonalUrlText">https://line.me/ti/p/Zcy7g0Qfx1</span>
+        </div>
+      </a>
+    </div>
+
+    <!-- DETAILS -->
+    <div id="tab-details" class="tab-content">
+      <div class="card-box">
+        <div class="card-title" id="detailsHeadingText">details</div>
+        <div class="dashed-box details-text-box" id="detailsBodyText" style="margin-bottom: 0;">welcome to nongporjai naka ♡
+สามารถเลือกดู สอบถาม สินค้าร้านเค้าก่อนได้ค้าบ
+รับแลกเงิน กดไนโตร discord หรืออื่นๆ สอบถามได้เลยค่ะ</div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Story Modal -->
+  <div class="story-modal" id="storyModal">
+    <div class="story-viewer">
+      <div class="story-top">
+        <span id="storyModalTitle">review nongporjai</span>
+        <button type="button" class="story-close" onclick="closeStoryModal()">✕</button>
+      </div>
+      <div class="story-img-wrap">
+        <img id="storyModalImg" src="" alt="">
+      </div>
+      <div class="story-nav-row">
+        <button type="button" class="story-nav-btn" onclick="prevStory()">ก่อนหน้า</button>
+        <span id="storyCounter" style="color:#fff; font-size:12px; align-self:center;">1 / 1</span>
+        <button type="button" class="story-nav-btn" onclick="nextStory()">ถัดไป</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Firebase SDK -->
+  <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-firestore-compat.js"></script>
+
+  <script>
+    const firebaseConfig = {
+      apiKey: "AIzaSyCkcPDpXEX4Hopb8d7qJu1UypTKXEC0rqw",
+      authDomain: "butterbear-d2afd.firebaseapp.com",
+      projectId: "butterbear-d2afd",
+      storageBucket: "butterbear-d2afd.firebasestorage.app",
+      messagingSenderId: "721696079994",
+      appId: "1:721696079994:web:e1cf38eb821aae3561bbc3",
+      measurementId: "G-GBTV8DVBR3"
+    };
+
+    if (!firebase.apps.length) {
+      firebase.initializeApp(firebaseConfig);
+    }
+    const db = firebase.firestore();
+
+    const CONFIG_DOC = ["nongporjai_site", "config"];
+    const REVIEWS_COL = "nongporjai_reviews";
+
+    const DEFAULT_BANNER = "https://files.catbox.moe/33txte.gif";
+    const DEFAULT_PROFILE = "https://files.catbox.moe/xd20d9.jpeg";
+    const DEFAULT_MUSIC = "https://file.garden/asG8Gt-rqWIpi3II/%EA%92%B0%E0%B9%80%E0%B8%99%E0%B8%B7%E0%B9%89%E0%B8%AD%E0%B9%80%E0%B8%9E%E0%B8%A5%E0%B8%87%E0%B9%80%E0%B8%92%E0%B8%A7%E0%B8%B8%E0%B8%A5%E0%B8%AB%E0%B8%A2%E0%B8%94%E0%B8%A5%E0%B8%87%E0%B8%99%E0%B9%89%E0%B8%B3%20(adore)%20-%20YENTED%20ft.%20Minchang%2C%20gomen.%F0%96%A5%A7.mp3";
+    const DEFAULT_BIO = `♡ﾟ สอบถามเพิ่มเติมได้นะคะ\nร้านพอจัย รับแลกเงิน กดไนโตรdiscord\nและอีกมากมาย ♫ྀི༷`;
+    const DEFAULT_DETAILS = `welcome to nongporjai naka ♡\nสามารถเลือกดู สอบถาม สินค้าร้านเค้าก่อนได้ค้าบ\nรับแลกเงิน กดไนโตร discord หรืออื่นๆ สอบถามได้เลยค่ะ`;
+
+    let highlightItems = [
+      { label: "review 1", images: [DEFAULT_PROFILE] },
+      { label: "review 2", images: [DEFAULT_PROFILE] },
+      { label: "review 3", images: [DEFAULT_PROFILE] }
+    ];
+
+    function escapeHTML(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function renderHighlights() {
+      const listEl = document.getElementById("highlightList");
+      listEl.innerHTML = highlightItems.map((item, idx) => {
+        const imgs = Array.isArray(item.images) && item.images.length ? item.images : [DEFAULT_PROFILE];
+        return `
+          <div class="story-item" onclick="openStory(${idx})">
+            <div class="story-circle"><img src="${escapeHTML(imgs[0])}" alt=""></div>
+            <span>${escapeHTML(item.label || "review")}</span>
+          </div>
+        `;
+      }).join("");
+    }
+
+    let currentStoryList = [];
+    let currentStoryIdx = 0;
+
+    function openStory(idx) {
+      const item = highlightItems[idx];
+      if (!item || !Array.isArray(item.images) || item.images.length === 0) return;
+      currentStoryList = item.images;
+      currentStoryIdx = 0;
+      document.getElementById("storyModalTitle").textContent = item.label || "review nongporjai";
+      updateStoryModal();
+      document.getElementById("storyModal").classList.add("active");
+    }
+
+    function updateStoryModal() {
+      document.getElementById("storyModalImg").src = currentStoryList[currentStoryIdx];
+      document.getElementById("storyCounter").textContent = `${currentStoryIdx + 1} / ${currentStoryList.length}`;
+    }
+
+    function nextStory() {
+      if (currentStoryIdx < currentStoryList.length - 1) {
+        currentStoryIdx++;
+        updateStoryModal();
+      } else {
+        closeStoryModal();
+      }
+    }
+
+    function prevStory() {
+      if (currentStoryIdx > 0) {
+        currentStoryIdx--;
+        updateStoryModal();
+      }
+    }
+
+    function closeStoryModal() {
+      document.getElementById("storyModal").classList.remove("active");
+    }
+
+    const audio = document.getElementById("bg-audio");
+    const musicBtn = document.getElementById("musicToggleBtn");
+
+    function applyConfig(data) {
+      if (!data) return;
+      if (data.shopName) {
+        document.getElementById("shopNameText").textContent = data.shopName;
+        document.getElementById("pageTitle").textContent = data.shopName;
+      }
+      if (data.bannerUrl) document.getElementById("bannerImg").src = data.bannerUrl;
+      if (data.profileUrl) document.getElementById("profileImg").src = data.profileUrl;
+      if (data.bioText) document.getElementById("bioText").textContent = data.bioText;
+      if (data.highlightTitle) document.getElementById("highlightTitleText").textContent = data.highlightTitle;
+      if (data.contactTitle) document.getElementById("contactHeaderText").textContent = data.contactTitle;
+      if (data.lineOaTitle) document.getElementById("lineOaLabel").textContent = data.lineOaTitle;
+      if (data.lineOaUrl) {
+        document.getElementById("lineOaLink").href = data.lineOaUrl;
+        document.getElementById("lineOaUrlText").textContent = data.lineOaUrl;
+      }
+      if (data.linePersonalTitle) document.getElementById("linePersonalLabel").textContent = data.linePersonalTitle;
+      if (data.linePersonalUrl) {
+        document.getElementById("linePersonalLink").href = data.linePersonalUrl;
+        document.getElementById("linePersonalUrlText").textContent = data.linePersonalUrl;
+      }
+      if (data.detailsText) document.getElementById("detailsBodyText").textContent = data.detailsText;
+      if (data.musicUrl && audio.getAttribute("src") !== data.musicUrl) {
+        audio.src = data.musicUrl;
+      }
+      if (Array.isArray(data.highlights) && data.highlights.length > 0) {
+        highlightItems = data.highlights;
+        renderHighlights();
+      }
+    }
+
+    renderHighlights();
+
+    db.collection(CONFIG_DOC[0]).doc(CONFIG_DOC[1]).onSnapshot((doc) => {
+      if (doc.exists) {
+        applyConfig(doc.data());
+      }
+    });
+
+    document.addEventListener("click", function(e) {
+      if (!e.target.closest("#musicToggleBtn") && audio.paused) {
+        audio.play().then(() => {
+          musicBtn.classList.add("playing");
+        }).catch(() => {});
+      }
+    }, { once: true });
+
+    function toggleMusic(e) {
+      e.stopPropagation();
+      if (audio.paused) {
+        audio.play().then(() => musicBtn.classList.add("playing")).catch(() => {});
+      } else {
+        audio.pause();
+        musicBtn.classList.remove("playing");
+      }
+    }
+
+    function switchTab(tabName, btnElement) {
+      document.querySelectorAll(".tab-content").forEach(el => el.classList.remove("active"));
+      document.querySelectorAll(".nav-btn").forEach(el => el.classList.remove("active"));
+
+      document.getElementById(`tab-${tabName}`).classList.add("active");
+      if (btnElement) btnElement.classList.add("active");
+    }
+
+    let currentRating = 5;
+    function setRating(stars) {
+      currentRating = stars;
+      const spans = document.getElementById("starContainer").getElementsByTagName("span");
+      for (let i = 0; i < 5; i++) {
+        spans[i].style.color = (i < stars) ? "#ffd166" : "#ddd";
+      }
+    }
+
+    db.collection(REVIEWS_COL).onSnapshot((snapshot) => {
+      const reviewList = document.getElementById("reviewList");
+      if (snapshot.empty) {
+        reviewList.innerHTML = `
+          <div class="review-item">
+            <div class="review-item-header">
+              <span>nongporjai  ♡</span>
+              <span style="color: #ffd166;">★★★★★</span>
+            </div>
+            <div class="review-item-comment">ยินดีต้อนรับค่ะ</div>
+          </div>
+        `;
+        return;
+      }
+
+      const items = [];
+      snapshot.forEach(doc => items.push(doc.data()));
+      items.sort((a, b) => (b.createdAt?.seconds || 0) - (a.createdAt?.seconds || 0));
+
+      reviewList.innerHTML = items.map(item => {
+        const count = Math.min(5, Math.max(1, Number(item.rating) || 5));
+        const starText = "★".repeat(count) + "☆".repeat(5 - count);
+        return `
+          <div class="review-item">
+            <div class="review-item-header">
+              <span>${escapeHTML(item.name || "ลูกค้า")} ♡</span>
+              <span style="color: #ffd166;">${starText}</span>
+            </div>
+            <div class="review-item-comment">${escapeHTML(item.comment || "")}</div>
+          </div>
+        `;
+      }).join("");
+    });
+
+    async function submitReview() {
+      const nameInput = document.getElementById("reviewAuthor");
+      const commentInput = document.getElementById("reviewComment");
+      const sendBtn = document.getElementById("sendReviewBtn");
+
+      const name = nameInput.value.trim() || "ลูกค้า";
+      const comment = commentInput.value.trim();
+      if (!comment) return alert("กรุณากรอกข้อความรีวิวนะคะ ♡");
+
+      sendBtn.disabled = true;
+      try {
+        await db.collection(REVIEWS_COL).add({
+          name,
+          rating: currentRating,
+          comment,
+          createdAt: firebase.firestore.FieldValue.serverTimestamp()
+        });
+
+        nameInput.value = "";
+        commentInput.value = "";
+        setRating(5);
+        alert("ขอบคุณสำหรับรีวิวนะคะ ♡");
+      } catch (err) {
+        alert("ส่งรีวิวไม่สำเร็จ ลองใหม่อีกครั้งนะคะ");
+      } finally {
+        sendBtn.disabled = false;
+      }
+    }
+
+    // สร้างดาวฟุ้งๆ สีชมพูพาสเทล + เหลืองอ่อนพาสเทล
+    const starLayer = document.getElementById("starLayer");
+    const starColors = [
+      "radial-gradient(circle, #ffd1e2 0%, rgba(255, 209, 226, 0) 72%)",
+      "radial-gradient(circle, #fff2b2 0%, rgba(255, 242, 178, 0) 72%)",
+      "radial-gradient(circle, #ffe3ed 0%, rgba(255, 227, 237, 0) 72%)"
+    ];
+
+    for (let i = 0; i < 18; i++) {
+      const dot = document.createElement("div");
+      const size = 14 + Math.random() * 18;
+      dot.className = "soft-star";
+      dot.style.width = size + "px";
+      dot.style.height = size + "px";
+      dot.style.left = Math.random() * 100 + "vw";
+      dot.style.bottom = "-30px";
+      dot.style.background = starColors[i % starColors.length];
+      dot.style.animationDuration = (10 + Math.random() * 9) + "s";
+      dot.style.animationDelay = (Math.random() * 8) + "s";
+      starLayer.appendChild(dot);
+    }
+  </script>
+</body>
+</html>
