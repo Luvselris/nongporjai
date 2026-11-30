@@ -139,17 +139,18 @@
 
     .hl-thumbs {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 6px;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
       margin-top: 8px;
     }
 
     .hl-thumb-item {
       position: relative;
-      aspect-ratio: 1;
-      border-radius: 10px;
+      aspect-ratio: 9 / 16;
+      border-radius: 12px;
       overflow: hidden;
       border: 1px solid var(--border);
+      background: #fff;
     }
 
     .hl-thumb-item img {
@@ -161,14 +162,14 @@
 
     .del-img-btn {
       position: absolute;
-      top: 2px;
-      right: 2px;
+      top: 4px;
+      right: 4px;
       background: rgba(88, 70, 76, 0.85);
       color: #fff;
       border: none;
       border-radius: 50%;
-      width: 18px;
-      height: 18px;
+      width: 20px;
+      height: 20px;
       font-size: 11px;
       cursor: pointer;
     }
@@ -227,12 +228,12 @@
 
     <div class="form-group">
       <label>แบนเนอร์ (GIF / รูปภาพ)</label>
-      <input type="text" id="bannerUrl" class="input-pill" value="https://files.catbox.moe/33txte.gif" oninput="updatePreview('banner', this.value)">
+      <input type="text" id="bannerUrl" class="input-pill" value="https://file.garden/asG8Gt-rqWIpi3II/8527FB70-F5C2-472D-A06D-95D49BA960E9.gif" oninput="updatePreview('banner', this.value)">
       <label class="file-select-box">
         เลือกไฟล์รูป/GIF จากเครื่อง
         <input type="file" id="bannerFileInput" accept="image/*" onchange="handleFileSelect(event, 'banner')">
       </label>
-      <div class="preview-box" id="bannerPreviewBox"><img id="bannerPreviewImg" alt=""></div>
+      <div class="preview-box" id="bannerPreviewBox"><img id="bannerPreviewImg" alt="" referrerpolicy="no-referrer"></div>
     </div>
 
     <div class="form-group">
@@ -242,7 +243,7 @@
         เลือกรูปโปรไฟล์จากเครื่อง
         <input type="file" id="profileFileInput" accept="image/*" onchange="handleFileSelect(event, 'profile')">
       </label>
-      <div class="preview-box preview-avatar" id="profilePreviewBox"><img id="profilePreviewImg" alt=""></div>
+      <div class="preview-box preview-avatar" id="profilePreviewBox"><img id="profilePreviewImg" alt="" referrerpolicy="no-referrer"></div>
     </div>
 
     <div class="form-group">
@@ -263,7 +264,7 @@
     </div>
 
     <div class="form-group">
-      <label>รูปในไฮไลท์ (เพิ่มรูปได้ไม่ติดขัด)</label>
+      <label>รูปในไฮไลท์ (ขนาด 9:16)</label>
       <div id="highlightsEditor"></div>
     </div>
 
@@ -293,7 +294,7 @@
 
     <div class="form-group">
       <label>ลิงก์เพลง (.mp3)</label>
-      <input type="text" id="musicUrl" class="input-pill" value="https://file.garden/asG8Gt-rqWIpi3II/%EA%92%B0%E0%B9%80%E0%B8%99%E0%B8%B7%E0%B9%89%E0%B8%AD%E0%B9%80%E0%B8%9E%E0%B8%A5%E0%B8%87%E0%B9%80%E0%B8%92%E0%B8%A7%E0%B8%B8%E0%B8%A5%E0%B8%AB%E0%B8%A2%E0%B8%94%E0%B8%A5%E0%B8%87%E0%B8%99%E0%B9%89%E0%B8%B3%20(adore)%20-%20YENTED%20ft.%20Minchang%2C%20gomen.%F0%96%A5%A7.mp3">
+      <input type="text" id="musicUrl" class="input-pill" value="https://file.garden/asG8Gt-rqWIpi3II/%EA%92%B0%E0%B9%80%E0%B8%99%E0%B8%B7%E0%B9%89%E0%B8%AD%E0%B9%80%E0%B8%9E%E0%B8%A5%E0%B8%87%E0%B9%80%E0%B8%97%E0%B8%A7%E0%B8%B8%E0%B8%A5%E0%B8%AB%E0%B8%A2%E0%B8%94%E0%B8%A5%E0%B8%87%E0%B8%99%E0%B9%89%E0%B8%B3%20(adore)%20-%20YENTED%20ft.%20Minchang%2C%20gomen.%F0%96%A5%A7.mp3">
     </div>
 
     <button type="button" class="btn-submit" id="saveBtn" onclick="saveSettings()">บันทึกและเผยแพร่ทันที</button>
@@ -324,6 +325,7 @@
     const CONFIG_DOC = ["nongporjai_site", "config"];
     const AUTH_EMAIL = "evzsxx@gmail.com";
     const AUTH_PASS = "253425";
+    const DEFAULT_BANNER = "https://file.garden/asG8Gt-rqWIpi3II/8527FB70-F5C2-472D-A06D-95D49BA960E9.gif";
     const DEFAULT_PROFILE = "https://files.catbox.moe/xd20d9.jpeg";
 
     let bannerBase64 = "";
@@ -366,7 +368,7 @@
         const imgs = Array.isArray(hl.images) ? hl.images : [];
         const thumbsHTML = imgs.map((src, iIdx) => `
           <div class="hl-thumb-item">
-            <img src="${escapeAttr(src)}" alt="">
+            <img src="${escapeAttr(src)}" alt="" referrerpolicy="no-referrer">
             <button type="button" class="del-img-btn" onclick="deleteHighlightImg(${hIdx}, ${iIdx})">✕</button>
           </div>
         `).join("");
@@ -384,9 +386,57 @@
       }).join("");
     }
 
-    function compressDataURL(file, maxSize, quality) {
+    function compress916OrDataURL(file, quality) {
       return new Promise((resolve, reject) => {
-        // หากเป็นไฟล์ GIF ให้คงรูปแอนิเมชันไว้หากขนาดไม่ใหญ่เกินไป
+        if (file.type === "image/gif" && file.size < 2500000) {
+          const r = new FileReader();
+          r.onload = ev => resolve(ev.target.result);
+          r.onerror = reject;
+          r.readAsDataURL(file);
+          return;
+        }
+
+        const reader = new FileReader();
+        reader.onload = ev => {
+          const img = new Image();
+          img.onload = () => {
+            const targetW = 540;
+            const targetH = 960;
+            const srcW = img.naturalWidth || targetW;
+            const srcH = img.naturalHeight || targetH;
+            const targetRatio = targetW / targetH;
+            const srcRatio = srcW / srcH;
+
+            let sx = 0;
+            let sy = 0;
+            let sw = srcW;
+            let sh = srcH;
+
+            if (srcRatio > targetRatio) {
+              sw = Math.round(srcH * targetRatio);
+              sx = Math.round((srcW - sw) / 2);
+            } else if (srcRatio < targetRatio) {
+              sh = Math.round(srcW / targetRatio);
+              sy = Math.round((srcH - sh) / 2);
+            }
+
+            const canvas = document.createElement("canvas");
+            canvas.width = targetW;
+            canvas.height = targetH;
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(img, sx, sy, sw, sh, 0, 0, targetW, targetH);
+            resolve(canvas.toDataURL("image/jpeg", quality));
+          };
+          img.onerror = reject;
+          img.src = ev.target.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function compressGeneral(file, maxSize, quality) {
+      return new Promise((resolve, reject) => {
         if (file.type === "image/gif" && file.size < 2500000) {
           const r = new FileReader();
           r.onload = ev => resolve(ev.target.result);
@@ -432,8 +482,8 @@
         highlightsData[hIdx].images = [];
       }
       for (const file of files) {
-        const compressed = await compressDataURL(file, 720, 0.75);
-        highlightsData[hIdx].images.push(compressed);
+        const img916 = await compress916OrDataURL(file, 0.78);
+        highlightsData[hIdx].images.push(img916);
       }
       event.target.value = "";
       renderHighlightsEditor();
@@ -492,7 +542,7 @@
     async function handleFileSelect(event, type) {
       const file = event.target.files && event.target.files[0];
       if (!file) return;
-      const result = await compressDataURL(file, type === "banner" ? 800 : 500, 0.78);
+      const result = await compressGeneral(file, type === "banner" ? 800 : 500, 0.78);
       if (type === "banner") {
         bannerBase64 = result;
         document.getElementById("bannerUrl").value = "";
@@ -537,7 +587,7 @@
       const profileLink = document.getElementById("profileUrl").value.trim();
 
       const updatePayload = {
-        bannerUrl: bannerBase64 || bannerLink || "https://files.catbox.moe/33txte.gif",
+        bannerUrl: bannerBase64 || bannerLink || DEFAULT_BANNER,
         profileUrl: profileBase64 || profileLink || DEFAULT_PROFILE,
         shopName: document.getElementById("shopName").value.trim() || "nongporjai  ♡",
         bioText: document.getElementById("bioText").value,
@@ -548,7 +598,7 @@
         linePersonalTitle: document.getElementById("linePersonalTitle").value.trim() || "line",
         linePersonalUrl: document.getElementById("linePersonalUrl").value.trim() || "https://line.me/ti/p/Zcy7g0Qfx1",
         detailsText: document.getElementById("detailsText").value,
-        musicUrl: document.getElementById("musicUrl").value.trim() || "https://file.garden/asG8Gt-rqWIpi3II/%EA%92%B0%E0%B9%80%E0%B8%99%E0%B8%B7%E0%B9%89%E0%B8%AD%E0%B9%80%E0%B8%9E%E0%B8%A5%E0%B8%87%E0%B9%80%E0%B8%92%E0%B8%A7%E0%B8%B8%E0%B8%A5%E0%B8%AB%E0%B8%A2%E0%B8%94%E0%B8%A5%E0%B8%87%E0%B8%99%E0%B9%89%E0%B8%B3%20(adore)%20-%20YENTED%20ft.%20Minchang%2C%20gomen.%F0%96%A5%A7.mp3",
+        musicUrl: document.getElementById("musicUrl").value.trim() || "https://file.garden/asG8Gt-rqWIpi3II/%EA%92%B0%E0%B9%80%E0%B8%99%E0%B8%B7%E0%B9%89%E0%B8%AD%E0%B9%80%E0%B8%9E%E0%B8%A5%E0%B8%87%E0%B9%80%E0%B8%97%E0%B8%A7%E0%B8%B8%E0%B8%A5%E0%B8%AB%E0%B8%A2%E0%B8%94%E0%B8%A5%E0%B8%87%E0%B8%99%E0%B9%89%E0%B8%B3%20(adore)%20-%20YENTED%20ft.%20Minchang%2C%20gomen.%F0%96%A5%A7.mp3",
         highlights: highlightsData,
         updatedAt: firebase.firestore.FieldValue.serverTimestamp()
       };
