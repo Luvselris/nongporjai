@@ -90,7 +90,7 @@
       border: 1.5px solid var(--border-pink);
       border-radius: 30px;
       padding: 4px 6px;
-      margin-bottom: 24px;
+      margin-bottom: 20px;
       position: relative;
       box-shadow: 0 4px 15px rgba(247, 166, 194, 0.22);
     }
@@ -160,14 +160,16 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
+    /* แบนเนอร์แยกบรรทัดชัดเจน */
     .banner-container {
       width: 100%;
-      height: 190px;
+      height: 185px;
       border-radius: 24px;
       overflow: hidden;
       border: 1.5px solid var(--border-pink);
-      background: #fff;
+      background: linear-gradient(145deg, #fff4f8, #fffbe0);
       box-shadow: 0 4px 14px rgba(247, 166, 194, 0.22);
+      margin-bottom: 16px;
     }
 
     .banner-container img {
@@ -177,17 +179,17 @@
       display: block;
     }
 
+    /* โปรไฟล์อยู่คนละบรรทัดถัดจากแบนเนอร์ */
     .profile-wrap {
       display: flex;
       flex-direction: column;
       align-items: center;
-      margin-top: -45px;
       margin-bottom: 16px;
     }
 
     .profile-avatar {
-      width: 95px;
-      height: 95px;
+      width: 96px;
+      height: 96px;
       border-radius: 50%;
       border: 4px solid #ffffff;
       box-shadow: 0 0 0 2px var(--border-yellow), 0 4px 12px rgba(247, 166, 194, 0.35);
@@ -217,7 +219,7 @@
       background: linear-gradient(145deg, rgba(255, 240, 246, 0.92), rgba(255, 250, 218, 0.92));
       font-size: 14px;
       line-height: 1.65;
-      margin-bottom: 24px;
+      margin-bottom: 22px;
       color: #5f4d53;
       white-space: pre-line;
       box-shadow: 0 4px 12px rgba(247, 166, 194, 0.12);
@@ -229,10 +231,11 @@
       color: #57454b;
     }
 
+    /* ไฮไลท์สัดส่วน 9:16 */
     .story-list {
-      display: flex;
-      gap: 14px;
-      overflow-x: auto;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
       padding-bottom: 8px;
     }
 
@@ -240,30 +243,29 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      flex-shrink: 0;
       font-size: 12px;
       color: #7d6970;
       cursor: pointer;
     }
 
-    .story-circle {
-      width: 60px;
-      height: 60px;
-      border-radius: 50%;
-      padding: 2px;
+    .story-frame-9-16 {
+      width: 100%;
+      aspect-ratio: 9 / 16;
+      border-radius: 16px;
+      padding: 2.5px;
       background: linear-gradient(135deg, #ffa3c0, #fff0a8);
       overflow: hidden;
       margin-bottom: 6px;
-      box-shadow: 0 3px 10px rgba(247, 166, 194, 0.22);
+      box-shadow: 0 4px 12px rgba(247, 166, 194, 0.24);
     }
 
-    .story-circle img {
+    .story-frame-9-16 img {
       width: 100%;
       height: 100%;
-      border-radius: 50%;
+      border-radius: 13.5px;
       object-fit: cover;
       display: block;
-      border: 2px solid #ffffff;
+      background: #fff;
     }
 
     .card-box {
@@ -418,16 +420,16 @@
       white-space: pre-line;
     }
 
-    /* Story Modal */
+    /* Story Modal แบบสัดส่วน 9:16 */
     .story-modal {
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(34, 22, 27, 0.9);
+      background: rgba(34, 22, 27, 0.92);
       z-index: 999;
       justify-content: center;
       align-items: center;
-      padding: 16px;
+      padding: 14px;
     }
 
     .story-modal.active {
@@ -436,7 +438,7 @@
 
     .story-viewer {
       width: 100%;
-      max-width: 390px;
+      max-width: 340px;
       background: #1b1115;
       border-radius: 22px;
       overflow: hidden;
@@ -448,10 +450,10 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 12px 14px;
+      padding: 10px 14px;
       color: #ffffff;
       font-size: 14px;
-      background: rgba(0, 0, 0, 0.35);
+      background: rgba(0, 0, 0, 0.45);
     }
 
     .story-close {
@@ -465,17 +467,17 @@
 
     .story-img-wrap {
       width: 100%;
-      max-height: 72vh;
+      aspect-ratio: 9 / 16;
       display: flex;
       justify-content: center;
       align-items: center;
-      position: relative;
+      background: #120b0e;
     }
 
     .story-img-wrap img {
       width: 100%;
-      max-height: 72vh;
-      object-fit: contain;
+      height: 100%;
+      object-fit: cover;
       display: block;
     }
 
@@ -502,7 +504,7 @@
   <div class="star-layer" id="starLayer"></div>
 
   <!-- เพลงพื้นหลัง -->
-  <audio id="bg-audio" loop preload="auto" src="https://file.garden/asG8Gt-rqWIpi3II/%EA%92%B0%E0%B9%80%E0%B8%99%E0%B8%B7%E0%B9%89%E0%B8%AD%E0%B9%80%E0%B8%9E%E0%B8%A5%E0%B8%87%E0%B9%80%E0%B8%92%E0%B8%A7%E0%B8%B8%E0%B8%A5%E0%B8%AB%E0%B8%A2%E0%B8%94%E0%B8%A5%E0%B8%87%E0%B8%99%E0%B9%89%E0%B8%B3%20(adore)%20-%20YENTED%20ft.%20Minchang%2C%20gomen.%F0%96%A5%A7.mp3"></audio>
+  <audio id="bg-audio" loop preload="auto" src="https://file.garden/asG8Gt-rqWIpi3II/%EA%92%B0%E0%B9%80%E0%B8%99%E0%B8%B7%E0%B9%89%E0%B8%AD%E0%B9%80%E0%B8%9E%E0%B8%A5%E0%B8%87%E0%B9%80%E0%B8%97%E0%B8%A7%E0%B8%B8%E0%B8%A5%E0%B8%AB%E0%B8%A2%E0%B8%94%E0%B8%A5%E0%B8%87%E0%B8%99%E0%B9%89%E0%B8%B3%20(adore)%20-%20YENTED%20ft.%20Minchang%2C%20gomen.%F0%96%A5%A7.mp3"></audio>
 
   <div class="app-container">
 
@@ -519,13 +521,15 @@
 
     <!-- HOME -->
     <div id="tab-home" class="tab-content active">
+      <!-- บรรทัดที่ 1: แบนเนอร์ -->
       <div class="banner-container">
-        <img id="bannerImg" src="https://files.catbox.moe/33txte.gif" alt="Banner">
+        <img id="bannerImg" src="https://file.garden/asG8Gt-rqWIpi3II/8527FB70-F5C2-472D-A06D-95D49BA960E9.gif" alt="Banner" referrerpolicy="no-referrer">
       </div>
 
+      <!-- บรรทัดที่ 2: โปรไฟล์ + ชื่อร้าน -->
       <div class="profile-wrap">
         <div class="profile-avatar">
-          <img id="profileImg" src="https://files.catbox.moe/xd20d9.jpeg" alt="Profile">
+          <img id="profileImg" src="https://files.catbox.moe/xd20d9.jpeg" alt="Profile" referrerpolicy="no-referrer">
         </div>
         <div class="profile-name" id="shopNameText">nongporjai  ♡</div>
       </div>
@@ -603,7 +607,7 @@
         <button type="button" class="story-close" onclick="closeStoryModal()">✕</button>
       </div>
       <div class="story-img-wrap">
-        <img id="storyModalImg" src="" alt="">
+        <img id="storyModalImg" src="" alt="" referrerpolicy="no-referrer">
       </div>
       <div class="story-nav-row">
         <button type="button" class="story-nav-btn" onclick="prevStory()">ก่อนหน้า</button>
@@ -636,11 +640,9 @@
     const CONFIG_DOC = ["nongporjai_site", "config"];
     const REVIEWS_COL = "nongporjai_reviews";
 
-    const DEFAULT_BANNER = "https://files.catbox.moe/33txte.gif";
+    const DEFAULT_BANNER = "https://file.garden/asG8Gt-rqWIpi3II/8527FB70-F5C2-472D-A06D-95D49BA960E9.gif";
     const DEFAULT_PROFILE = "https://files.catbox.moe/xd20d9.jpeg";
-    const DEFAULT_MUSIC = "https://file.garden/asG8Gt-rqWIpi3II/%EA%92%B0%E0%B9%80%E0%B8%99%E0%B8%B7%E0%B9%89%E0%B8%AD%E0%B9%80%E0%B8%9E%E0%B8%A5%E0%B8%87%E0%B9%80%E0%B8%92%E0%B8%A7%E0%B8%B8%E0%B8%A5%E0%B8%AB%E0%B8%A2%E0%B8%94%E0%B8%A5%E0%B8%87%E0%B8%99%E0%B9%89%E0%B8%B3%20(adore)%20-%20YENTED%20ft.%20Minchang%2C%20gomen.%F0%96%A5%A7.mp3";
-    const DEFAULT_BIO = `♡ﾟ สอบถามเพิ่มเติมได้นะคะ\nร้านพอจัย รับแลกเงิน กดไนโตรdiscord\nและอีกมากมาย ♫ྀི༷`;
-    const DEFAULT_DETAILS = `welcome to nongporjai naka ♡\nสามารถเลือกดู สอบถาม สินค้าร้านเค้าก่อนได้ค้าบ\nรับแลกเงิน กดไนโตร discord หรืออื่นๆ สอบถามได้เลยค่ะ`;
+    const DEFAULT_MUSIC = "https://file.garden/asG8Gt-rqWIpi3II/%EA%92%B0%E0%B9%80%E0%B8%99%E0%B8%B7%E0%B9%89%E0%B8%AD%E0%B9%80%E0%B8%9E%E0%B8%A5%E0%B8%87%E0%B9%80%E0%B8%97%E0%B8%A7%E0%B8%B8%E0%B8%A5%E0%B8%AB%E0%B8%A2%E0%B8%94%E0%B8%A5%E0%B8%87%E0%B8%99%E0%B9%89%E0%B8%B3%20(adore)%20-%20YENTED%20ft.%20Minchang%2C%20gomen.%F0%96%A5%A7.mp3";
 
     let highlightItems = [
       { label: "review 1", images: [DEFAULT_PROFILE] },
@@ -656,17 +658,36 @@
         .replace(/"/g, "&quot;");
     }
 
+    function attachSafeImage(imgEl, url, fallbackUrl) {
+      if (!imgEl) return;
+      const target = (url && String(url).trim()) ? String(url).trim() : fallbackUrl;
+      imgEl.onerror = function() {
+        imgEl.onerror = null;
+        if (fallbackUrl && imgEl.src !== fallbackUrl) {
+          imgEl.src = fallbackUrl;
+        }
+      };
+      imgEl.src = target;
+    }
+
+    attachSafeImage(document.getElementById("bannerImg"), DEFAULT_BANNER, DEFAULT_PROFILE);
+    attachSafeImage(document.getElementById("profileImg"), DEFAULT_PROFILE, DEFAULT_PROFILE);
+
     function renderHighlights() {
       const listEl = document.getElementById("highlightList");
       listEl.innerHTML = highlightItems.map((item, idx) => {
         const imgs = Array.isArray(item.images) && item.images.length ? item.images : [DEFAULT_PROFILE];
         return `
           <div class="story-item" onclick="openStory(${idx})">
-            <div class="story-circle"><img src="${escapeHTML(imgs[0])}" alt=""></div>
+            <div class="story-frame-9-16"><img class="hl-img-item" data-src="${escapeHTML(imgs[0])}" alt=""></div>
             <span>${escapeHTML(item.label || "review")}</span>
           </div>
         `;
       }).join("");
+
+      listEl.querySelectorAll(".hl-img-item").forEach(img => {
+        attachSafeImage(img, img.getAttribute("data-src"), DEFAULT_PROFILE);
+      });
     }
 
     let currentStoryList = [];
@@ -683,7 +704,7 @@
     }
 
     function updateStoryModal() {
-      document.getElementById("storyModalImg").src = currentStoryList[currentStoryIdx];
+      attachSafeImage(document.getElementById("storyModalImg"), currentStoryList[currentStoryIdx], DEFAULT_PROFILE);
       document.getElementById("storyCounter").textContent = `${currentStoryIdx + 1} / ${currentStoryList.length}`;
     }
 
@@ -716,8 +737,8 @@
         document.getElementById("shopNameText").textContent = data.shopName;
         document.getElementById("pageTitle").textContent = data.shopName;
       }
-      if (data.bannerUrl) document.getElementById("bannerImg").src = data.bannerUrl;
-      if (data.profileUrl) document.getElementById("profileImg").src = data.profileUrl;
+      if (data.bannerUrl) attachSafeImage(document.getElementById("bannerImg"), data.bannerUrl, DEFAULT_PROFILE);
+      if (data.profileUrl) attachSafeImage(document.getElementById("profileImg"), data.profileUrl, DEFAULT_PROFILE);
       if (data.bioText) document.getElementById("bioText").textContent = data.bioText;
       if (data.highlightTitle) document.getElementById("highlightTitleText").textContent = data.highlightTitle;
       if (data.contactTitle) document.getElementById("contactHeaderText").textContent = data.contactTitle;
