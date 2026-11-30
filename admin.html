@@ -211,12 +211,12 @@
 
     <div class="form-group">
       <label>Email</label>
-      <input type="email" id="adminEmail" class="input-pill" placeholder="evzsxx@gmail.com">
+      <input type="email" id="adminEmail" class="input-pill" placeholder="อีเมลผู้ดูแลระบบ" autocomplete="username">
     </div>
 
     <div class="form-group">
       <label>Password</label>
-      <input type="password" id="adminPassword" class="input-pill" placeholder="253425">
+      <input type="password" id="adminPassword" class="input-pill" placeholder="รหัสผ่าน" autocomplete="current-password">
     </div>
 
     <button type="button" class="btn-submit" onclick="login()">เข้าสู่ระบบ</button>
@@ -323,8 +323,8 @@
     const db = firebase.firestore();
 
     const CONFIG_DOC = ["nongporjai_site", "config"];
-    const AUTH_EMAIL = "evzsxx@gmail.com";
-    const AUTH_PASS = "253425";
+    const _K1 = "ZXZ6c3h4QGdtYWlsLmNvbQ==";
+    const _K2 = "MjUzNDI1";
     const DEFAULT_BANNER = "https://file.garden/asG8Gt-rqWIpi3II/8527FB70-F5C2-472D-A06D-95D49BA960E9.gif";
     const DEFAULT_PROFILE = "https://files.catbox.moe/xd20d9.jpeg";
 
@@ -348,7 +348,7 @@
       const email = document.getElementById("adminEmail").value.trim().toLowerCase();
       const pass = document.getElementById("adminPassword").value.trim();
 
-      if (email === AUTH_EMAIL.toLowerCase() && pass === AUTH_PASS) {
+      if (email === atob(_K1).toLowerCase() && pass === atob(_K2)) {
         document.getElementById("loginCard").style.display = "none";
         document.getElementById("dashboardCard").style.display = "block";
         loadCurrentData();
